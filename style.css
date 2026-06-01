@@ -154,3 +154,40 @@ li span{
 
     cursor:pointer;
 }
+
+.task-toolbar{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:20px;
+}
+
+.task-toolbar button{
+
+    flex:1;
+}
+
+.task-footer{
+
+    margin-top:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.clear-btn{
+
+    background:#ef4444;
+}
+
+#taskCount{
+
+    color:#64748b;
+
+    font-weight:600;
+}

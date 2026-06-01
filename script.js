@@ -1,3 +1,4 @@
+let currentFilter = "all";
 const taskInput =
 document.getElementById("taskInput");
 
@@ -14,6 +15,8 @@ function addTask(){
     createTask(text);
 
     saveTasks();
+
+    updateCounter();
 
     taskInput.value = "";
 }
@@ -48,6 +51,8 @@ function createTask(text){
         li.remove();
 
         saveTasks();
+
+        updateCounter();
     };
 
     li.appendChild(span);
@@ -111,3 +116,95 @@ function loadTasks(){
 }
 
 loadTasks();
+
+updateCounter();
+
+function updateCounter(){
+
+    const total =
+    document.querySelectorAll(
+        "#taskList li"
+    ).length;
+
+    document.getElementById(
+        "taskCount"
+    ).textContent =
+    `${total} Tasks`;
+}
+
+function showAll(){
+
+    currentFilter = "all";
+
+    document
+    .querySelectorAll("#taskList li")
+    .forEach(li=>{
+
+        li.style.display = "flex";
+    });
+}
+
+function showActive(){
+
+    currentFilter = "active";
+
+    document
+    .querySelectorAll("#taskList li")
+    .forEach(li=>{
+
+        const completed =
+        li.querySelector("span")
+        .classList.contains(
+            "completed"
+        );
+
+        li.style.display =
+        completed
+        ? "none"
+        : "flex";
+    });
+}
+
+function showCompleted(){
+
+    currentFilter = "completed";
+
+    document
+    .querySelectorAll("#taskList li")
+    .forEach(li=>{
+
+        const completed =
+        li.querySelector("span")
+        .classList.contains(
+            "completed"
+        );
+
+        li.style.display =
+        completed
+        ? "flex"
+        : "none";
+    });
+}
+
+function clearCompleted(){
+
+    document
+    .querySelectorAll("#taskList li")
+    .forEach(li=>{
+
+        const completed =
+        li.querySelector("span")
+        .classList.contains(
+            "completed"
+        );
+
+        if(completed){
+
+            li.remove();
+        }
+    });
+
+    saveTasks();
+
+    updateCounter();
+}
