@@ -2,69 +2,47 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager Pro</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+<div class="app">
 
-        <h1>📋 Task Manager</h1>
+  <header>
+    <h1>📋 Task Manager Pro</h1>
+    <p>Organize your tasks efficiently</p>
+  </header>
 
-        <div class="input-box">
+  <!-- INPUT -->
+  <div class="input-area">
+    <input id="taskInput" type="text" placeholder="Add a new task..." />
+    <button onclick="addTask()">Add</button>
+  </div>
 
-            <input
-                id="taskInput"
-                type="text"
-                placeholder="Add a new task..."
-            >
+  <!-- FILTER -->
+  <div class="filters">
+    <button onclick="setFilter('all')">All</button>
+    <button onclick="setFilter('active')">Active</button>
+    <button onclick="setFilter('completed')">Completed</button>
+  </div>
 
-            <button onclick="addTask()">
-                Add
-            </button>
+  <!-- LIST -->
+  <ul id="taskList"></ul>
 
-        </div>
+  <!-- FOOTER -->
+  <footer>
+    <span id="taskCount">0 tasks</span>
+    <button class="clear" onclick="clearCompleted()">Clear Completed</button>
+  </footer>
 
-        <div class="task-toolbar">
+</div>
 
-            <button onclick="showAll()">
-                All
-            </button>
-
-            <button onclick="showActive()">
-                Active
-            </button>
-
-            <button onclick="showCompleted()">
-                Completed
-            </button>
-
-        </div>
-
-        <ul id="taskList"></ul>
-
-        <div class="task-footer">
-
-            <p id="taskCount">
-                0 Tasks
-            </p>
-
-            <button
-                class="clear-btn"
-                onclick="clearCompleted()"
-            >
-                Clear Completed
-            </button>
-
-        </div>
-
-    </div>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>

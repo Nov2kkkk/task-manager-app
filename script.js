@@ -1,210 +1,102 @@
-let currentFilter = "all";
-const taskInput =
-document.getElementById("taskInput");
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let filter = "all";
 
-const taskList =
-document.getElementById("taskList");
+const taskList = document.getElementById("taskList");
+const taskInput = document.getElementById("taskInput");
+const taskCount = document.getElementById("taskCount");
 
-function addTask(){
+// INIT
+render();
 
-    const text =
-    taskInput.value.trim();
+// ADD TASK
+function addTask() {
+  const text = taskInput.value.trim();
+  if (!text) return;
 
-    if(text === "") return;
+  tasks.push({
+    id: Date.now(),
+    text,
+    completed: false
+  });
 
-    createTask(text);
-
-    saveTasks();
-
-    updateCounter();
-
-    taskInput.value = "";
+  taskInput.value = "";
+  save();
+  render();
 }
 
-function createTask(text){
+// TOGGLE
+function toggleTask(id) {
+  tasks = tasks.map(t =>
+    t.id === id ? { ...t, completed: !t.completed } : t
+  );
 
-    const li =
-    document.createElement("li");
+  save();
+  render();
+}
 
-    const span =
-    document.createElement("span");
+// DELETE
+function deleteTask(id) {
+  tasks = tasks.filter(t => t.id !== id);
 
-    span.textContent = text;
+  save();
+  render();
+}
 
-    span.onclick = () => {
+// FILTER
+function setFilter(type) {
+  filter = type;
+  render();
+}
 
-        span.classList.toggle("completed");
+// CLEAR COMPLETED
+function clearCompleted() {
+  tasks = tasks.filter(t => !t.completed);
 
-        saveTasks();
-    };
+  save();
+  render();
+}
 
-    const deleteBtn =
-    document.createElement("button");
+// RENDER
+function render() {
+  taskList.innerHTML = "";
 
-    deleteBtn.textContent = "Delete";
+  let filtered = tasks;
 
-    deleteBtn.className =
-    "delete-btn";
+  if (filter === "active") {
+    filtered = tasks.filter(t => !t.completed);
+  }
 
-    deleteBtn.onclick = () => {
+  if (filter === "completed") {
+    filtered = tasks.filter(t => t.completed);
+  }
 
-        li.remove();
+  filtered.forEach(task => {
+    const li = document.createElement("li");
 
-        saveTasks();
+    li.innerHTML = `
+      <span class="task-text ${task.completed ? "completed" : ""}"
+            onclick="toggleTask(${task.id})">
+        ${task.text}
+      </span>
 
-        updateCounter();
-    };
-
-    li.appendChild(span);
-
-    li.appendChild(deleteBtn);
+      <button class="delete" onclick="deleteTask(${task.id})">
+        ✕
+      </button>
+    `;
 
     taskList.appendChild(li);
+  });
+
+  updateCount();
 }
 
-function saveTasks(){
-
-    const tasks = [];
-
-    document
-    .querySelectorAll("#taskList li")
-    .forEach(li => {
-
-        tasks.push({
-
-            text:
-            li.querySelector("span")
-            .textContent,
-
-            completed:
-            li.querySelector("span")
-            .classList.contains(
-                "completed"
-            )
-        });
-
-    });
-
-    localStorage.setItem(
-        "tasks",
-        JSON.stringify(tasks)
-    );
+// COUNT
+function updateCount() {
+  const active = tasks.filter(t => !t.completed).length;
+  taskCount.textContent = `${active} active tasks`;
 }
 
-function loadTasks(){
-
-    const tasks =
-    JSON.parse(
-        localStorage.getItem("tasks")
-    ) || [];
-
-    tasks.forEach(task => {
-
-        createTask(task.text);
-
-        const lastTask =
-        taskList.lastChild
-        .querySelector("span");
-
-        if(task.completed){
-
-            lastTask.classList.add(
-                "completed"
-            );
-        }
-    });
-}
-
-loadTasks();
-
-updateCounter();
-
-function updateCounter(){
-
-    const total =
-    document.querySelectorAll(
-        "#taskList li"
-    ).length;
-
-    document.getElementById(
-        "taskCount"
-    ).textContent =
-    `${total} Tasks`;
-}
-
-function showAll(){
-
-    currentFilter = "all";
-
-    document
-    .querySelectorAll("#taskList li")
-    .forEach(li=>{
-
-        li.style.display = "flex";
-    });
-}
-
-function showActive(){
-
-    currentFilter = "active";
-
-    document
-    .querySelectorAll("#taskList li")
-    .forEach(li=>{
-
-        const completed =
-        li.querySelector("span")
-        .classList.contains(
-            "completed"
-        );
-
-        li.style.display =
-        completed
-        ? "none"
-        : "flex";
-    });
-}
-
-function showCompleted(){
-
-    currentFilter = "completed";
-
-    document
-    .querySelectorAll("#taskList li")
-    .forEach(li=>{
-
-        const completed =
-        li.querySelector("span")
-        .classList.contains(
-            "completed"
-        );
-
-        li.style.display =
-        completed
-        ? "flex"
-        : "none";
-    });
-}
-
-function clearCompleted(){
-
-    document
-    .querySelectorAll("#taskList li")
-    .forEach(li=>{
-
-        const completed =
-        li.querySelector("span")
-        .classList.contains(
-            "completed"
-        );
-
-        if(completed){
-
-            li.remove();
-        }
-    });
-
-    saveTasks();
-
-    updateCounter();
+// SAVE
+function save() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
 }
